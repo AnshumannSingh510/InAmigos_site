@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer – InAmigos Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.why-vol { background: var(--white); }
+.why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.why-card { border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; padding: 32px 28px; transition: border-color var(--transition), transform var(--transition); }
+.why-card:hover { border-color: var(--green); transform: translateY(-3px); }
+.why-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+.why-card p { font-size: 0.86rem; line-height: 1.75; color: #666; font-weight: 300; }
+
+.roles-section { background: var(--cream); }
+.roles-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; margin-top: 48px; }
+.role-card { background: var(--white); border-radius: 6px; padding: 28px; display: flex; gap: 20px; align-items: flex-start; border-left: 3px solid var(--green); }
+.role-icon { font-size: 1.8rem; flex-shrink: 0; }
+.role-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+.role-text p { font-size: 0.84rem; color: #666; line-height: 1.65; font-weight: 300; }
+
+.vol-form-section { background: var(--white); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: flex-start; }
+.form-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 14px; }
+.form-info p { font-size: 0.9rem; line-height: 1.75; color: #555; font-weight: 300; margin-bottom: 12px; }
+.form-steps { margin-top: 28px; }
+.step { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+.step-num { width: 32px; height: 32px; background: var(--green); color: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; flex-shrink: 0; }
+.step-text h5 { font-size: 0.9rem; color: var(--navy); font-weight: 500; margin-bottom: 3px; }
+.step-text p { font-size: 0.82rem; color: #777; font-weight: 300; }
+.vol-cta-box { background: var(--navy); border-radius: 8px; padding: 40px 36px; text-align: center; }
+.vol-cta-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 12px; }
+.vol-cta-box p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.7; font-weight: 300; margin-bottom: 24px; }
+.vol-cta-box .btn-primary { display: block; width: 100%; text-align: center; padding: 15px; font-size: 1rem; }
+.vol-cta-box .note { margin-top: 14px; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+.vol-members { background: var(--cream); }
+.members-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+.member-card { background: var(--white); border-radius: 6px; overflow: hidden; text-align: center; }
+.member-avatar { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+.member-body { padding: 18px 16px 22px; }
+.member-body h4 { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: var(--navy); margin-bottom: 3px; }
+.member-body .mem-role { font-size: 0.72rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 8px; }
+.member-body p { font-size: 0.8rem; color: #777; font-weight: 300; line-height: 1.55; }
+
+@media(max-width:960px) {
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .roles-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .members-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:600px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .members-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">In<span>Amigos</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="nav-btn">Donate Now</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="projects.html" onclick="closeMenu()">Projects</a>
+  <a href="volunteer.html" onclick="closeMenu()">Volunteer</a>
+  <a href="events.html" onclick="closeMenu()">Events</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="mobile-donate">Donate Now</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Volunteer</span></div>
+    <h1>Be the <em>Change</em><br>You Wish to See</h1>
+    <p>Join 200+ dedicated volunteers working across 28 states of India to create real, lasting impact in communities that need it most.</p>
+  </div>
+</div>
+
+<!-- WHY VOLUNTEER -->
+<section class="section why-vol">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Why Volunteer</span>
+      <h2 class="section-heading">What You Gain by Giving</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🌟</div><h3>Real Impact</h3><p>Your hours directly translate to meals served, children educated, animals rescued and women empowered. Every contribution counts and is visible on the ground.</p></div>
+      <div class="why-card"><div class="why-icon">🤝</div><h3>Community</h3><p>Join a passionate network of 200+ volunteers across India who share your values. Build friendships and professional connections that last a lifetime.</p></div>
+      <div class="why-card"><div class="why-icon">📜</div><h3>Certification</h3><p>Receive an official InAmigos Foundation volunteer certificate recognising your service — valuable for resumes, college applications and professional growth.</p></div>
+      <div class="why-card"><div class="why-icon">🧠</div><h3>Skill Building</h3><p>Develop leadership, communication, project management and empathy skills through real-world community work and team-based initiatives.</p></div>
+      <div class="why-card"><div class="why-icon">🏅</div><h3>Recognition</h3><p>Outstanding volunteers are featured on our website and social media, and recognised at our annual events with awards and appreciation.</p></div>
+      <div class="why-card"><div class="why-icon">❤️</div><h3>Purpose</h3><p>Experience the joy and fulfilment that comes from truly making a difference. Volunteering with InAmigos gives your time meaning beyond the everyday.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section roles-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Volunteer Roles</span>
+      <h2 class="section-heading">Find Your Place in the Mission</h2>
+      <p class="section-sub">We welcome volunteers from all backgrounds. There's a role for everyone.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card"><div class="role-icon">🍽️</div><div class="role-text"><h4>Food &amp; Relief Volunteer</h4><p>Join food distribution camps, pack meals, coordinate logistics and directly serve underprivileged communities under Project Seva.</p></div></div>
+      <div class="role-card"><div class="role-icon">👩‍🏫</div><div class="role-text"><h4>Education Volunteer</h4><p>Teach, tutor and mentor children at Bachpanshala learning centres. Share your knowledge — no formal teaching degree required.</p></div></div>
+      <div class="role-card"><div class="role-icon">🌱</div><div class="role-text"><h4>Environment Volunteer</h4><p>Participate in tree plantation drives, cleanliness campaigns and sustainability workshops under Project Prakriti.</p></div></div>
+      <div class="role-card"><div class="role-icon">🐾</div><div class="role-text"><h4>Animal Welfare Volunteer</h4><p>Feed stray animals, assist rescue operations and coordinate with vets through Project Jeev in your locality.</p></div></div>
+      <div class="role-card"><div class="role-icon">📱</div><div class="role-text"><h4>Digital &amp; Social Media</h4><p>Help us spread the word — create content, manage social media, design graphics, or write stories about our impact.</p></div></div>
+      <div class="role-card"><div class="role-icon">🎓</div><div class="role-text"><h4>Skill Trainer</h4><p>Share your professional expertise through Project Vikas — run workshops in areas like coding, crafts, finance, or digital tools.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN FORM -->
+<section class="section vol-form-section">
+  <div class="container">
+    <div class="form-grid">
+      <div class="form-info">
+        <span class="section-label">How to Join</span>
+        <h3>Three Simple Steps to Get Started</h3>
+        <p>Becoming a volunteer with InAmigos Foundation is quick and easy. We'll connect you with the right project based on your skills, location and interests.</p>
+        <div class="form-steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><h5>Fill the Form</h5><p>Click the button and complete our Google Form with your details and area of interest.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><h5>We Connect With You</h5><p>Our team will reach out within 48 hours to discuss your role and match you with a project.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><h5>Start Making a Difference</h5><p>Attend your first activity, meet your fellow volunteers, and begin your journey of impact.</p></div></div>
+        </div>
+      </div>
+      <div class="vol-cta-box">
+        <h3>Ready to Join Us?</h3>
+        <p>Fill in our volunteer registration form and take the first step towards making a real difference in India.</p>
+        <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn-primary">Apply to Volunteer →</a>
+        <p class="note">Takes less than 2 minutes to complete</p>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);">
+          <p style="color:rgba(255,255,255,0.5);font-size:0.82rem;margin-bottom:10px;">Or contact us directly:</p>
+          <a href="mailto:inamigosfoundation@gmail.com" style="color:var(--green);font-size:0.85rem;">inamigosfoundation@gmail.com</a><br>
+          <a href="tel:+916267309902" style="color:var(--green);font-size:0.85rem;">+91 626 730 9902</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT VOLUNTEERS -->
+<section class="section vol-members">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Our Team</span>
+      <h2 class="section-heading">Meet Some of Our Volunteers</h2>
+    </div>
+    <div class="members-grid">
+      <div class="member-card"><div class="member-avatar p1">👨‍💼</div><div class="member-body"><h4>Mr. Govind Shukla</h4><p class="mem-role">Founder &amp; CEO</p><p>Founded InAmigos in 2020 with a vision to serve the underprivileged across India.</p></div></div>
+      <div class="member-card"><div class="member-avatar p2">👨</div><div class="member-body"><h4>Faiz Khan</h4><p class="mem-role">Volunteer Supervisor – UP</p><p>Leading grassroots operations and community outreach programs across Uttar Pradesh.</p></div></div>
+      <div class="member-card"><div class="member-avatar p3">👩</div><div class="member-body"><h4>Manavi Jaiswal</h4><p class="mem-role">Junior Volunteer Associate</p><p>Contributing to education and social media outreach initiatives across the foundation.</p></div></div>
+      <div class="member-card"><div class="member-avatar p4">🧑</div><div class="member-body"><h4>Akash</h4><p class="mem-role">Volunteer Associate</p><p>Active ground-level volunteer supporting distribution and community programs.</p></div></div>
+      <div class="member-card"><div class="member-avatar p5">👩‍🦱</div><div class="member-body"><h4>You?</h4><p class="mem-role">Future Volunteer</p><p>We're looking for passionate individuals like you to join our growing family of change-makers.</p></div></div>
+      <div class="member-card"><div class="member-avatar p6">🌟</div><div class="member-body"><h4>200+ Volunteers</h4><p class="mem-role">Across 28 States</p><p>A nationwide network united by one mission — building a more compassionate India.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-logo">In<span>Amigos</span> Foundation</div><p class="footer-desc">A Section 8 non-profit bringing positive change across food, education, women empowerment, animal welfare, environment &amp; skill development.</p><div class="footer-social"><a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-dot">f</a><a href="https://www.instagram.com/inamigos/" target="_blank" class="social-dot">ig</a><a href="https://twitter.com" target="_blank" class="social-dot">tw</a></div></div>
+    <div class="footer-col"><h5>Pages</h5><a href="index.html">Home</a><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="events.html">Events</a></div>
+    <div class="footer-col"><h5>Get Involved</h5><a href="volunteer.html">Volunteer</a><a href="https://rzp.io/l/kWQ87HP" target="_blank">Donate</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Contact</h5><a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a><a href="tel:+916267309902">+91 626 730 9902</a><p style="margin-top:4px;font-size:0.82rem;line-height:1.6;">Ward No.5, Sipat Ujwal Nagar,<br>Bilaspur, CG – 495555</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 InAmigos Foundation. All Rights Reserved.</p><a href="https://inamigosfoundation.org.in" target="_blank">inamigosfoundation.org.in</a></div>
+</footer>
+<div class="floating-btns">
+  <a href="index.html" id="goHome" class="float-btn" title="Go to Home">🏠</a>
+  <button id="backToTop" class="float-btn" title="Back to Top">↑</button>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

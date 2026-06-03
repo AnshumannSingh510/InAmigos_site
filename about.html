@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About InAmigos Foundation – Our story, mission, values and certifications.">
+<title>About Us – InAmigos Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ABOUT-SPECIFIC */
+.about-story { background: var(--white); }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.story-text p { margin-top: 18px; font-size: 1rem; line-height: 1.8; color: #444; font-weight: 300; }
+.story-text p strong { color: var(--navy); font-weight: 500; }
+.cert-badges { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.quote-card { background: var(--navy); border-radius: 8px; padding: 48px 40px; position: relative; overflow: hidden; }
+.quote-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 14rem; color: rgba(0,204,131,0.07); position: absolute; top: -40px; left: 10px; line-height: 1; pointer-events: none; }
+.quote-card blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: var(--white); position: relative; z-index: 1; }
+.quote-card .founder { margin-top: 24px; font-size: 0.85rem; color: var(--green); letter-spacing: 0.08em; font-weight: 500; position: relative; z-index: 1; }
+.quote-card .founded { margin-top: 6px; font-size: 0.78rem; color: rgba(255,255,255,0.4); position: relative; z-index: 1; }
+
+/* MISSION VISION */
+.mv-section { background: var(--cream); }
+.mv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.mv-card { background: var(--white); border-radius: 6px; padding: 36px 30px; border-top: 3px solid var(--green); }
+.mv-card .icon { font-size: 2rem; margin-bottom: 18px; }
+.mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 12px; }
+.mv-card p { font-size: 0.88rem; line-height: 1.75; color: #666; font-weight: 300; }
+
+/* CERTIFICATIONS */
+.certs-section { background: var(--navy); }
+.certs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+.cert-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 28px 24px; transition: border-color var(--transition), background var(--transition); }
+.cert-card:hover { border-color: var(--green); background: rgba(0,204,131,0.07); }
+.cert-card .cert-icon { font-size: 1.8rem; margin-bottom: 14px; }
+.cert-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); margin-bottom: 8px; }
+.cert-card p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; font-weight: 300; }
+
+/* TIMELINE */
+.timeline-section { background: var(--white); }
+.timeline { position: relative; margin-top: 56px; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(0,204,131,0.25); }
+.tl-item { position: relative; padding-bottom: 44px; padding-left: 28px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -44px; top: 4px; width: 14px; height: 14px; background: var(--green); border-radius: 50%; border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--green); }
+.tl-year { font-size: 0.72rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 6px; }
+.tl-item h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; }
+.tl-item p { font-size: 0.85rem; color: #666; line-height: 1.65; font-weight: 300; max-width: 560px; }
+
+/* TEAM */
+.team-section { background: var(--cream); }
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.team-card { background: var(--white); border-radius: 6px; overflow: hidden; text-align: center; transition: transform var(--transition), box-shadow var(--transition); }
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,0.09); }
+.team-avatar { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+.team-body { padding: 20px 20px 24px; }
+.team-body h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+.team-body .role { font-size: 0.78rem; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 10px; }
+.team-body p { font-size: 0.82rem; color: #777; line-height: 1.6; font-weight: 300; }
+
+@media (max-width:960px) {
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .mv-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width:600px) {
+  .certs-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">In<span>Amigos</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="nav-btn">Donate Now</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="projects.html" onclick="closeMenu()">Projects</a>
+  <a href="volunteer.html" onclick="closeMenu()">Volunteer</a>
+  <a href="events.html" onclick="closeMenu()">Events</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="mobile-donate">Donate Now</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>About Us</span></div>
+    <h1>Our <em>Story</em> &amp;<br>Our Mission</h1>
+    <p>Founded in 2020, InAmigos Foundation has grown from a small initiative into a nationwide movement for compassion, inclusion, and empowerment.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="section about-story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-heading">Built on Compassion, Driven by Action</h2>
+        <p>InAmigos Foundation was founded on <strong>September 23, 2020</strong> by <strong>Mr. Govind Shukla (Founder &amp; CEO)</strong>. It is a Section 8 registered non-profit organisation, licensed by the Central Government, headquartered in Sipat Ujwal Nagar, Bilaspur, Chhattisgarh.</p>
+        <p>The foundation holds <strong>80G &amp; 12A certifications</strong>, ensuring full transparency, accountability and tax-exempt benefits for donors. We are also <strong>CSR-1 registered</strong>, allowing us to collaborate with corporate partners for impactful Corporate Social Responsibility initiatives.</p>
+        <p>Additionally, we are <strong>NITI Aayog registered</strong>, aligning our work with national development goals, and hold the prestigious <strong>IAF ISO 9001:2015 certification</strong> — signifying our commitment to high-quality standards in operations and service delivery.</p>
+        <div class="cert-badges">
+          <span class="badge">Section 8 Registered</span>
+          <span class="badge">80G &amp; 12A Certified</span>
+          <span class="badge">CSR-1 Registered</span>
+          <span class="badge">NITI Aayog</span>
+          <span class="badge">ISO 9001:2015</span>
+        </div>
+      </div>
+      <div class="quote-card">
+        <blockquote>"Every contribution is directed towards essential causes — food, education, women empowerment, animal welfare, and environmental sustainability across India."</blockquote>
+        <p class="founder">— Mr. Govind Shukla, Founder &amp; CEO</p>
+        <p class="founded">Founded September 23, 2020</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION VISION VALUES -->
+<section class="section mv-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Our Purpose</span>
+      <h2 class="section-heading">Mission, Vision &amp; Values</h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To empower underprivileged communities across India through sustainable initiatives in food security, quality education, women empowerment, animal welfare, environmental conservation and skill development.</p>
+      </div>
+      <div class="mv-card">
+        <div class="icon">🔭</div>
+        <h3>Our Vision</h3>
+        <p>A compassionate, inclusive and empowered India where every individual — regardless of background — has access to basic dignities, education, livelihood opportunities and a safe environment.</p>
+      </div>
+      <div class="mv-card">
+        <div class="icon">💎</div>
+        <h3>Our Values</h3>
+        <p>Transparency, accountability, compassion, collective action and community-first thinking guide everything we do. We believe in the power of people working together to create lasting, meaningful change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section certs-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label" style="color:var(--green);">Trust &amp; Accountability</span>
+      <h2 class="section-heading white">Our Certifications &amp; Registrations</h2>
+      <p class="section-sub white" style="margin-left:auto;margin-right:auto;">Every certification we hold is a promise to our donors, volunteers and beneficiaries that we operate with full transparency.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-icon">🏛️</div><h4>Section 8 Registration</h4><p>Registered as a non-profit under Section 8 of the Companies Act, licensed by the Central Government of India.</p></div>
+      <div class="cert-card"><div class="cert-icon">📋</div><h4>80G &amp; 12A Certification</h4><p>Donors receive tax exemption benefits under 80G. 12A ensures our income is tax-exempt, maximising every contribution's impact.</p></div>
+      <div class="cert-card"><div class="cert-icon">🤝</div><h4>CSR-1 Registration</h4><p>Enables corporate partners to channel their CSR funds through our foundation for verified social impact programs.</p></div>
+      <div class="cert-card"><div class="cert-icon">🇮🇳</div><h4>NITI Aayog Registration</h4><p>Registered with NITI Aayog, aligning our programs with India's national sustainable development goals.</p></div>
+      <div class="cert-card"><div class="cert-icon">✅</div><h4>IAF ISO 9001:2015</h4><p>International quality management certification reflecting our commitment to excellence in operations and service delivery.</p></div>
+      <div class="cert-card"><div class="cert-icon">🌐</div><h4>Pan-India Presence</h4><p>Active operations and volunteer networks across 28 states of India with 200+ dedicated volunteers on the ground.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section timeline-section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start;">
+      <div>
+        <span class="section-label">Our Journey</span>
+        <h2 class="section-heading">From a Dream to a Movement</h2>
+        <p class="section-sub">Every great mission starts with a single step. Here's how InAmigos Foundation grew from an idea into a nationwide force for good.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-year">September 2020</p>
+          <h4>Foundation Established</h4>
+          <p>Mr. Govind Shukla founded InAmigos Foundation in Bilaspur, Chhattisgarh with a vision for a more compassionate India.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2021</p>
+          <h4>First Six Projects Launched</h4>
+          <p>Projects Seva, Bachpanshala, Jeev, Udaan, Prakriti and Vikas were officially launched with volunteer drives across Chhattisgarh.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2022</p>
+          <h4>CSR-1 &amp; NITI Aayog Registration</h4>
+          <p>Achieved CSR-1 registration and NITI Aayog recognition, opening doors to corporate partnerships and national programs.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2023</p>
+          <h4>ISO 9001:2015 Certification</h4>
+          <p>Awarded the IAF ISO 9001:2015 certification, formalising our commitment to quality operations.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-year">2024–2025</p>
+          <h4>28 States, 50,000+ Beneficiaries</h4>
+          <p>Expanded volunteer network to 28 states across India, serving over 50,000 beneficiaries through all six projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team-section">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label">Our Volunteers</span>
+      <h2 class="section-heading">The Faces Behind the Mission</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar p1">👨‍💼</div>
+        <div class="team-body">
+          <h4>Mr. Govind Shukla</h4>
+          <p class="role">Founder &amp; CEO</p>
+          <p>Visionary leader who founded InAmigos in 2020 with a mission to serve the underprivileged across India.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar p2">👨‍🤝‍👨</div>
+        <div class="team-body">
+          <h4>Faiz Khan</h4>
+          <p class="role">Volunteer Supervisor – Uttar Pradesh</p>
+          <p>Leading grassroots operations and community outreach programs across Uttar Pradesh.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar p3">👩‍💻</div>
+        <div class="team-body">
+          <h4>Manavi Jaiswal</h4>
+          <p class="role">Junior Volunteer Associate</p>
+          <p>Dedicated volunteer contributing to education initiatives and social media outreach programs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--green);padding:80px 48px;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:relative;z-index:1;max-width:600px;margin:0 auto;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);color:var(--navy);line-height:1.2;">Be Part of Our Story</h2>
+    <p style="margin-top:14px;color:rgba(34,39,64,0.7);font-size:1rem;line-height:1.7;font-weight:300;">Join 200+ volunteers making a difference across 28 states every single day.</p>
+    <div style="margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="volunteer.html" class="btn-dark">Become a Volunteer</a>
+      <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="btn-outline">Donate Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">In<span>Amigos</span> Foundation</div>
+      <p class="footer-desc">A Section 8 non-profit bringing positive change across food, education, women empowerment, animal welfare, environment &amp; skill development.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-dot">f</a>
+        <a href="https://www.instagram.com/inamigos/" target="_blank" class="social-dot">ig</a>
+        <a href="https://twitter.com" target="_blank" class="social-dot">tw</a>
+      </div>
+    </div>
+    <div class="footer-col"><h5>Pages</h5><a href="index.html">Home</a><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="events.html">Events</a></div>
+    <div class="footer-col"><h5>Get Involved</h5><a href="volunteer.html">Volunteer</a><a href="https://rzp.io/l/kWQ87HP" target="_blank">Donate</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Contact</h5><a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a><a href="tel:+916267309902">+91 626 730 9902</a><p style="margin-top:4px;font-size:0.82rem;line-height:1.6;">Ward No.5, Sipat Ujwal Nagar,<br>Bilaspur, CG – 495555</p></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 InAmigos Foundation. All Rights Reserved.</p>
+    <a href="https://inamigosfoundation.org.in" target="_blank">inamigosfoundation.org.in</a>
+  </div>
+</footer>
+
+<div class="floating-btns">
+  <a href="index.html" id="goHome" class="float-btn" title="Go to Home">🏠</a>
+  <button id="backToTop" class="float-btn" title="Back to Top">↑</button>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

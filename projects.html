@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects – InAmigos Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.projects-list { background: var(--white); }
+.project-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 8px; overflow: hidden; margin-bottom: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); transition: box-shadow var(--transition); }
+.project-block:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+.project-block.flip { direction: rtl; }
+.project-block.flip > * { direction: ltr; }
+.proj-img { min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.proj-emoji { font-size: 5rem; position: relative; z-index: 1; }
+.proj-number { font-family: 'Playfair Display', serif; font-size: 8rem; color: rgba(255,255,255,0.07); position: absolute; bottom: -16px; right: 16px; line-height: 1; font-weight: 900; }
+.proj-title-bg { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: rgba(0,0,0,0.25); }
+.proj-title-bg h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); }
+.proj-content { background: var(--white); padding: 44px 44px; display: flex; flex-direction: column; justify-content: center; }
+.proj-tag-lg { display: inline-block; background: rgba(0,204,131,0.12); color: var(--green); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; margin-bottom: 16px; font-weight: 500; }
+.proj-content h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--navy); margin-bottom: 14px; line-height: 1.2; }
+.proj-content p { font-size: 0.92rem; line-height: 1.8; color: #555; font-weight: 300; margin-bottom: 12px; }
+.proj-impact { margin-top: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+.impact-pill { background: var(--cream); border-radius: 4px; padding: 10px 16px; text-align: center; }
+.impact-pill .val { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green); font-weight: 700; display: block; }
+.impact-pill .lbl { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.07em; }
+
+/* IMPACT OVERVIEW */
+.impact-overview { background: var(--navy); }
+.impact-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+.imp-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 28px 24px; display: flex; gap: 18px; align-items: flex-start; transition: border-color var(--transition); }
+.imp-card:hover { border-color: var(--green); }
+.imp-icon { width: 48px; height: 48px; background: rgba(0,204,131,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.imp-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); margin-bottom: 6px; }
+.imp-text p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; font-weight: 300; }
+
+@media(max-width:960px) {
+  .project-block { grid-template-columns: 1fr; }
+  .project-block.flip { direction: ltr; }
+  .proj-img { min-height: 220px; }
+  .proj-content { padding: 28px 28px; }
+  .impact-cards { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:600px) {
+  .impact-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">In<span>Amigos</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="volunteer.html">Volunteer</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="nav-btn">Donate Now</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="projects.html" onclick="closeMenu()">Projects</a>
+  <a href="volunteer.html" onclick="closeMenu()">Volunteer</a>
+  <a href="events.html" onclick="closeMenu()">Events</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="mobile-donate">Donate Now</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Projects</span></div>
+    <h1>Six Projects,<br><em>One Mission</em></h1>
+    <p>Every project targets a different dimension of human and environmental need — together forming a complete ecosystem of positive change across India.</p>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="section projects-list">
+  <div class="container">
+
+    <!-- SEVA -->
+    <div class="project-block" id="seva">
+      <div class="proj-img p1">
+        <span class="proj-emoji">🍱</span>
+        <span class="proj-number">01</span>
+        <div class="proj-title-bg"><h3>Project Seva</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Food &amp; Clothing</span>
+        <h3>Nourishing Lives with Dignity</h3>
+        <p>Project Seva is our flagship initiative — providing hot meals, clean drinking water, and clothing to underprivileged individuals and families across India. We believe that dignity begins with having your basic needs met.</p>
+        <p>Our volunteers conduct regular distribution camps in underserved communities, slums, and disaster-affected areas, ensuring consistent relief to those who need it most.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">50K+</span><span class="lbl">Meals Served</span></div>
+          <div class="impact-pill"><span class="val">28</span><span class="lbl">States</span></div>
+          <div class="impact-pill"><span class="val">200+</span><span class="lbl">Camps</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACHPANSHALA -->
+    <div class="project-block flip" id="bachpanshala">
+      <div class="proj-img p2">
+        <span class="proj-emoji">📚</span>
+        <span class="proj-number">02</span>
+        <div class="proj-title-bg"><h3>Project Bachpanshala</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Education</span>
+        <h3>Nurturing Young Minds, Building Bright Futures</h3>
+        <p>Bachpanshala ensures quality education for underprivileged children who would otherwise have no access to learning. We run learning centres, provide stationery, books and digital resources, and mentor children towards a better future.</p>
+        <p>Our educators focus not just on academics but also on life skills, creativity, and confidence — building children who are ready to face the world.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">500+</span><span class="lbl">Children</span></div>
+          <div class="impact-pill"><span class="val">15+</span><span class="lbl">Centres</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JEEV -->
+    <div class="project-block" id="jeev">
+      <div class="proj-img p3">
+        <span class="proj-emoji">🐾</span>
+        <span class="proj-number">03</span>
+        <div class="proj-title-bg"><h3>Project Jeev</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Animal Welfare</span>
+        <h3>Empowering Lives, Spreading Compassion</h3>
+        <p>Project Jeev is our animal welfare initiative covering rescue operations, medical care, feeding drives, and protection programs for stray and injured animals. We believe compassion has no species barrier.</p>
+        <p>Our volunteers operate feeding stations, coordinate with local vets, and run awareness campaigns encouraging communities to treat animals with kindness and respect.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">1000+</span><span class="lbl">Animals Fed</span></div>
+          <div class="impact-pill"><span class="val">200+</span><span class="lbl">Rescued</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UDAAN -->
+    <div class="project-block flip" id="udaan">
+      <div class="proj-img p4">
+        <span class="proj-emoji">👩‍💼</span>
+        <span class="proj-number">04</span>
+        <div class="proj-title-bg"><h3>Project Udaan</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Women Empowerment</span>
+        <h3>Soaring Towards a Brighter Future</h3>
+        <p>Project Udaan focuses on women's empowerment through skill development, financial literacy, and support for microenterprises. We equip women with tools to achieve economic independence and social inclusion.</p>
+        <p>Training programs cover tailoring, handicrafts, digital literacy, entrepreneurship, and more — enabling women to build sustainable livelihoods for themselves and their families.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">300+</span><span class="lbl">Women Trained</span></div>
+          <div class="impact-pill"><span class="val">50+</span><span class="lbl">Enterprises Started</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRAKRITI -->
+    <div class="project-block" id="prakriti">
+      <div class="proj-img p5">
+        <span class="proj-emoji">🌱</span>
+        <span class="proj-number">05</span>
+        <div class="proj-title-bg"><h3>Project Prakriti</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Environment</span>
+        <h3>Plant for a Better Tomorrow</h3>
+        <p>Project Prakriti drives environmental conservation through mass tree plantation campaigns, cleanliness drives, plastic-free awareness programs, and sustainability workshops across schools and communities.</p>
+        <p>We work with local governments and schools to create green spaces, educate younger generations about climate responsibility, and actively reduce our communities' environmental footprint.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">5000+</span><span class="lbl">Trees Planted</span></div>
+          <div class="impact-pill"><span class="val">30+</span><span class="lbl">Drives</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIKAS -->
+    <div class="project-block flip" id="vikas">
+      <div class="proj-img p6">
+        <span class="proj-emoji">🎓</span>
+        <span class="proj-number">06</span>
+        <div class="proj-title-bg"><h3>Project Vikas</h3></div>
+      </div>
+      <div class="proj-content">
+        <span class="proj-tag-lg">Skill Development</span>
+        <h3>Bridging Potential and Opportunity</h3>
+        <p>Project Vikas enhances the employability of youth and adults through vocational training programs, career counselling, digital skills workshops, and placement assistance partnerships with industry.</p>
+        <p>We bridge the gap between rural talent and urban opportunity — turning potential into livelihood, and aspiration into achievement.</p>
+        <div class="proj-impact">
+          <div class="impact-pill"><span class="val">400+</span><span class="lbl">Trained</span></div>
+          <div class="impact-pill"><span class="val">60%</span><span class="lbl">Placed</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMBINED IMPACT -->
+<section class="section impact-overview">
+  <div class="container">
+    <div class="text-center">
+      <span class="section-label" style="color:var(--green);">Combined Impact</span>
+      <h2 class="section-heading white">Why Our Projects Matter</h2>
+    </div>
+    <div class="impact-cards">
+      <div class="imp-card"><div class="imp-icon">🍽️</div><div class="imp-text"><h4>Fighting Hunger &amp; Poverty</h4><p>Project Seva ensures no one sleeps hungry — restoring dignity one meal at a time across 28 states.</p></div></div>
+      <div class="imp-card"><div class="imp-icon">📖</div><div class="imp-text"><h4>Breaking the Education Barrier</h4><p>Bachpanshala creates pathways out of poverty through quality education and mentorship.</p></div></div>
+      <div class="imp-card"><div class="imp-icon">💪</div><div class="imp-text"><h4>Empowering Women</h4><p>Project Udaan transforms individual women into leaders, entrepreneurs, and role models.</p></div></div>
+      <div class="imp-card"><div class="imp-icon">🌍</div><div class="imp-text"><h4>Healing the Planet</h4><p>Prakriti's conservation drives protect the environment for generations to come.</p></div></div>
+      <div class="imp-card"><div class="imp-icon">🐕</div><div class="imp-text"><h4>Voicing the Voiceless</h4><p>Project Jeev rescues and rehabilitates animals, fostering a culture of compassion.</p></div></div>
+      <div class="imp-card"><div class="imp-icon">🚀</div><div class="imp-text"><h4>Building Tomorrow's Workforce</h4><p>Vikas equips youth with real skills, reducing unemployment and unlocking potential.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-logo">In<span>Amigos</span> Foundation</div><p class="footer-desc">A Section 8 non-profit bringing positive change across food, education, women empowerment, animal welfare, environment &amp; skill development.</p><div class="footer-social"><a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-dot">f</a><a href="https://www.instagram.com/inamigos/" target="_blank" class="social-dot">ig</a><a href="https://twitter.com" target="_blank" class="social-dot">tw</a></div></div>
+    <div class="footer-col"><h5>Pages</h5><a href="index.html">Home</a><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="events.html">Events</a></div>
+    <div class="footer-col"><h5>Get Involved</h5><a href="volunteer.html">Volunteer</a><a href="https://rzp.io/l/kWQ87HP" target="_blank">Donate</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h5>Contact</h5><a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a><a href="tel:+916267309902">+91 626 730 9902</a><p style="margin-top:4px;font-size:0.82rem;line-height:1.6;">Ward No.5, Sipat Ujwal Nagar,<br>Bilaspur, CG – 495555</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 InAmigos Foundation. All Rights Reserved.</p><a href="https://inamigosfoundation.org.in" target="_blank">inamigosfoundation.org.in</a></div>
+</footer>
+<div class="floating-btns">
+  <a href="index.html" id="goHome" class="float-btn" title="Go to Home">🏠</a>
+  <button id="backToTop" class="float-btn" title="Back to Top">↑</button>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
